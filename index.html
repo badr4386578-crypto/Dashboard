@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Glassmorphism Admin Dashboard" />
+    <title>Admin Dashboard</title>
+
+    <link rel="shortcut icon" href="assets/logo.svg" type="icon/svg">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Decorative background blobs for glassmorphism -->
+    <div class="bg-blobs" aria-hidden="true">
+      <span class="blob blob-1"></span>
+      <span class="blob blob-2"></span>
+      <span class="blob blob-3"></span>
+    </div>
+
+    <!-- Overlay for mobile sidebar -->
+    <div class="overlay" id="overlay"></div>
+ 
+    <!-- App wrapper -->
+    <div class="dashboard">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar__brand">
+
+        </div>
+
+        <!-- Sidebar navigation -->
+        <nav class="sidebar__nav" aria-label="Sidebar navigation">
+          <ul class="sidebar__menu">
+            <li class="sidebar__item active">
+             <a href="#" class="sidebar__logo">
+  <span class="sidebar__logo-icon">
+
+    <svg
+      width="28"
+      height="28"
+      viewBox="0 0 64 64"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M24 18H34C43 18 48 23 48 32C48 41 43 46 34 46H24V18Z"
+        fill="white"
+      />
+
+      <path
+        d="M30 25H34C39 25 42 28 42 32C42 36 39 39 34 39H30V25Z"
+        fill="#7C5CFF"
+      />
+    </svg>
+       
+
+  </span>
+
+  <span class="sidebar__logo-text">
+    DashFlow
+            <li class="sidebar__item">
+              <a href="#analytics" class="sidebar__link">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Analytics</span>
+              </a>
+            </li>
+
+            <li class="sidebar__item">
+              <a href="#users" class="sidebar__link">
+                <i class="fa-solid fa-users"></i>
+                <span>Users</span>
+              </a>
+            </li>
+
+            <li class="sidebar__item">
+              <a href="#orders" class="sidebar__link">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span>Orders</span>
+              </a>
+            </li>
+
+            <li class="sidebar__item">
+              <a href="#settings" class="sidebar__link">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Sidebar footer -->
+        <div class="sidebar__footer">
+          <div class="sidebar__upgrade">
+            <p class="sidebar__upgrade-title">Pro Dashboard</p>
+            <p class="sidebar__upgrade-text">
+              Upgrade for advanced analytics and reports.
+            </p>
+            <button class="btn btn--primary" type="button">
+              Upgrade Now
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main content -->
+      <main class="main" id="dashboard">
+        <!-- Top navigation bar -->
+        <header class="navbar">
+          <!-- Sidebar toggle for mobile -->
+          <button
+            class="icon-btn navbar__menu-btn"
+            id="openSidebarBtn"
+            type="button"
+            aria-label="Open sidebar"
+          >
+            <i class="fa-solid fa-bars"></i>
+          </button>
+
+          <!-- Sidebar collapse button for desktop -->
+          <button
+            class="icon-btn navbar__collapse-btn"
+            id="collapseSidebarBtn"
+            type="button"
+            aria-label="Collapse sidebar"
+          >
+            <i class="fa-solid fa-bars-staggered"></i>
+          </button>
+
+          <!-- Search box -->
+          <form class="navbar__search" role="search" id="searchForm">
+            <i class="fa-solid fa-magnifying-glass navbar__search-icon"></i>
+            <input
+              type="text"
+              class="navbar__search-input"
+              id="searchInput"
+              placeholder="Search orders..."
+              aria-label="Search dashboard"
+            />
+          </form>
+
+          <!-- Right actions -->
+          <div class="navbar__actions">
+            <!-- Theme toggle -->
+            <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme">
+              <i class="fa-solid fa-moon"></i>
+            </button>
+
+            <!-- Notifications -->
+            <div class="navbar__notification-wrap">
+              <button class="icon-btn navbar__notification" id="notificationBtn" type="button" aria-label="Notifications">
+                <i class="fa-regular fa-bell"></i>
+                <span class="navbar__badge" id="notificationBadge">3</span>
+              </button>
+
+              <!-- Notifications dropdown -->
+              <div class="notification-dropdown" id="notificationDropdown" aria-hidden="true">
+                <div class="dropdown-header">
+                  <h4>Notifications</h4>
+                  <button class="dropdown-action" type="button" id="clearNotificationsBtn">Clear all</button>
+                </div>
+                <div class="notification-list" id="notificationList">
+                  <!-- JS will inject notifications here -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Profile -->
+            <div class="navbar__profile-wrap">
+              <button class="navbar__profile" id="profileBtn" type="button" aria-label="Open profile menu">
+                <img
+                  src="avater.png"
+                  alt="Profile picture"
+                  class="navbar__avatar"
+                />
+                <div class="navbar__profile-info">
+                  <p class="navbar__name">Badr Ahmed</p>
+                  <span class="navbar__role">Admin</span>
+                </div>
+              </button>
+
+              <!-- Profile dropdown -->
+              <div class="profile-dropdown" id="profileDropdown" aria-hidden="true">
+                <a href="#">
+                  <i class="fa-solid fa-user"></i>
+                  Profile
+                </a>
+                <a href="#settings">
+                  <i class="fa-solid fa-gear"></i>
+                  Settings
+                </a>
+                <a href="#">
+                  <i class="fa-solid fa-right-from-bracket"></i>
+                  Logout
+                </a>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Dashboard content -->
+        <section class="content" id="dashboardContent">
+          <!-- Loading skeleton -->
+          <div class="dashboard-skeleton" id="dashboardSkeleton" aria-hidden="true">
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card skeleton-card--wide"></div>
+            <div class="skeleton-card skeleton-card--wide"></div>
+          </div>
+
+          <!-- Page header -->
+          <div class="page-header">
+            <div>
+              <p class="page-header__subtitle">Welcome back</p>
+              <h1 class="page-header__title">Dashboard Overview</h1>
+            </div>
+
+            <div class="page-header__actions">
+              <button class="btn btn--ghost" type="button">Export</button>
+              <button class="btn btn--primary" type="button">+ New Report</button>
+            </div>
+          </div>
+
+          <!-- Stats cards -->
+          <section class="cards-grid" aria-label="Key metrics">
+            <article class="card stat-card">
+              <div class="stat-card__icon stat-card__icon--revenue">
+                <i class="fa-solid fa-sack-dollar"></i>
+              </div>
+              <div class="stat-card__content">
+                <p class="stat-card__label">Revenue</p>
+                <h3 class="stat-card__value" data-target="48295">$48,295</h3>
+                <span class="stat-card__trend trend-up">+12.4% this month</span>
+              </div>
+            </article>
+
+            <article class="card stat-card">
+              <div class="stat-card__icon stat-card__icon--users">
+                <i class="fa-solid fa-user-group"></i>
+              </div>
+              <div class="stat-card__content">
+                <p class="stat-card__label">Users</p>
+                <h3 class="stat-card__value" data-target="12840">12,840</h3>
+                <span class="stat-card__trend trend-up">+8.1% this month</span>
+              </div>
+            </article>
+
+            <article class="card stat-card">
+              <div class="stat-card__icon stat-card__icon--sales">
+                <i class="fa-solid fa-chart-simple"></i>
+              </div>
+              <div class="stat-card__content">
+                <p class="stat-card__label">Sales</p>
+                <h3 class="stat-card__value" data-target="8392">8,392</h3>
+                <span class="stat-card__trend trend-down">-2.3% this month</span>
+              </div>
+            </article>
+
+            <article class="card stat-card">
+              <div class="stat-card__icon stat-card__icon--growth">
+                <i class="fa-solid fa-arrow-trend-up"></i>
+              </div>
+              <div class="stat-card__content">
+                <p class="stat-card__label">Growth</p>
+                <h3 class="stat-card__value" data-target="24.8">24.8%</h3>
+                <span class="stat-card__trend trend-up">+4.7% this month</span>
+              </div>
+            </article>
+          </section>
+
+          <!-- Charts section -->
+          <section class="charts-grid" id="analytics">
+            <!-- Line chart card -->
+            <article class="card chart-card">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title">Revenue Growth</h2>
+                  <p class="section-subtitle">Monthly performance overview</p>
+                </div>
+                <button class="icon-btn" type="button" aria-label="Chart options">
+                  <i class="fa-solid fa-ellipsis"></i>
+                </button>
+              </div>
+
+              <div class="chart-box">
+                <canvas id="lineChart"></canvas>
+              </div>
+            </article>
+
+            <!-- Bar chart card -->
+            <article class="card chart-card">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title">Sales Distribution</h2>
+                  <p class="section-subtitle">Category comparison</p>
+                </div>
+                <button class="icon-btn" type="button" aria-label="Chart options">
+                  <i class="fa-solid fa-ellipsis"></i>
+                </button>
+              </div>
+
+              <div class="chart-box">
+                <canvas id="barChart"></canvas>
+              </div>
+            </article>
+          </section>
+
+          <!-- Bottom section -->
+          <section class="bottom-grid">
+            <!-- Recent Orders table -->
+            <article class="card table-card" id="orders">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title">Recent Orders</h2>
+                  <p class="section-subtitle">Latest customer purchases</p>
+                </div>
+
+                <div class="table-actions">
+                  <button class="btn btn--ghost" type="button">View All</button>
+                  <button class="btn btn--primary" id="exportCsvBtn" type="button">Export CSV</button>
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table class="orders-table">
+                  <thead>
+                    <tr>
+                      <th>Order ID</th>
+                      <th>Customer</th>
+                      <th>Product</th>
+                      <th>Status</th>
+                      <th>Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ordersTableBody">
+                    <!-- JS will inject fake API data here -->
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <!-- Side widgets -->
+            <aside class="side-stack">
+              <article class="card widget-card" id="users">
+                <div class="section-head">
+                  <div>
+                    <h2 class="section-title">Active Users</h2>
+                    <p class="section-subtitle">Currently online now</p>
+                  </div>
+                </div>
+
+                <div class="widget-card__content">
+                  <div class="progress-item">
+                    <span>Desktop</span>
+                    <div class="progress-bar">
+                      <span style="width: 78%"></span>
+                    </div>
+                  </div>
+
+                  <div class="progress-item">
+                    <span>Mobile</span>
+                    <div class="progress-bar">
+                      <span style="width: 62%"></span>
+                    </div>
+                  </div>
+
+                  <div class="progress-item">
+                    <span>Tablet</span>
+                    <div class="progress-bar">
+                      <span style="width: 35%"></span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="card widget-card" id="settings">
+                <div class="section-head">
+                  <div>
+                    <h2 class="section-title">Quick Settings</h2>
+                    <p class="section-subtitle">Fast dashboard controls</p>
+                  </div>
+                </div>
+
+                <div class="settings-list">
+                  <label class="toggle-row">
+                    <span>Email notifications</span>
+                    <input type="checkbox" checked />
+                  </label>
+
+                  <label class="toggle-row">
+                    <span>Auto refresh data</span>
+                    <input type="checkbox" checked />
+                  </label>
+
+                  <label class="toggle-row">
+                    <span>Dark mode</span>
+                    <input type="checkbox" id="darkModeSwitch" checked />
+                  </label>
+                </div>
+              </article>
+            </aside>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <!-- Toast notifications container -->
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Charts library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Main JS -->
+    <script src="js/app.js"></script>
+  </body>
+</html>
